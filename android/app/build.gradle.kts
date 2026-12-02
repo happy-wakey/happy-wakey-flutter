@@ -11,8 +11,8 @@ val releaseTaskRequested = gradle.startParameter.taskNames.any { taskName ->
 }
 
 val requiredReleaseEnvironment: (String) -> String = { name ->
-    val value = providers.environmentVariable(name).orNull?.trim().orEmpty()
-    if (value.isEmpty()) {
+    val value = providers.environmentVariable(name).orNull.orEmpty()
+    if (value.isBlank()) {
         throw GradleException(
             "$name is required for Android release builds. " +
                 "Provision it through the protected mobile-release environment.",

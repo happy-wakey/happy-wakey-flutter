@@ -5,7 +5,8 @@ on:
     paths:
       - android/.gitignore
       - android/app/build.gradle.kts
-      - scripts/check_android_release_contract.py
+      - tools/android-release-contract/Cargo.lock
+      - tools/android-release-contract/**
       - .github/workflows/android-release-contract.yml
       - .github/workflows/mobile-release.yml
       - .github/workflows/validate.yml
@@ -15,7 +16,8 @@ on:
     paths:
       - android/.gitignore
       - android/app/build.gradle.kts
-      - scripts/check_android_release_contract.py
+      - tools/android-release-contract/Cargo.lock
+      - tools/android-release-contract/**
       - .github/workflows/android-release-contract.yml
       - .github/workflows/mobile-release.yml
       - .github/workflows/validate.yml
@@ -34,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify the fail-closed Android release contract
-        run: python3 scripts/check_android_release_contract.py
+        run: cargo test --locked --manifest-path tools/android-release-contract/Cargo.toml
       - name: Validate every GitHub Actions workflow
         uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # v1.7.12
         with:

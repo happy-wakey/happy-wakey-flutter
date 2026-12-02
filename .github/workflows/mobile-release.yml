@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Reject unsafe Android release configuration
-        run: python3 scripts/check_android_release_contract.py
+        run: cargo run --locked --release --manifest-path tools/android-release-contract/Cargo.toml
 
   quality:
     runs-on: ubuntu-24.04

@@ -1,0 +1,6 @@
+release builds must never use the Android debug signing config
+android/app/build.gradle.kts is missing required marker: HAPPY_WAKEY_ANDROID_KEY_ALIAS
+release workflow actions must be pinned to full commits: ['v1']
+the release workflow must not run in pull_request_target context
+untrusted validation jobs must not emit debug-signed release APKs
+release signing inputs must be preserved without trimming
